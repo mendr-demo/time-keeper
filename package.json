@@ -1,0 +1,20 @@
+{
+  "name": "time-keeper-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small mock time-tracking API for demos.",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "date-fns": "^4.1.0",
+    "express": "^5.1.0",
+    "nanoid": "^5.1.5"
+  },
+  "devDependencies": {
+    "supertest": "^7.1.4",
+    "vitest": "^3.2.4"
+  }
+}
