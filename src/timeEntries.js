@@ -24,13 +24,13 @@ export function createTimeEntry({ project, startedAt, endedAt, note = '' }) {
 }
 
 export function buildProjectSummary(entries) {
-  return Object.values(
-    entries.reduce((summary, entry) => {
-      const project = summary[entry.project] ?? { project: entry.project, minutes: 0, entries: 0 };
-      project.minutes += entry.minutes;
-      project.entries += 1;
-      summary[entry.project] = project;
-      return summary;
-    }, {})
-  ).sort((a, b) => b.minutes - a.minutes);
+  const summary = entries.reduce((projects, entry) => {
+    const project = projects.get(entry.project) ?? { project: entry.project, minutes: 0, entries: 0 };
+    project.minutes += entry.minutes;
+    project.entries += 1;
+    projects.set(entry.project, project);
+    return projects;
+  }, new Map());
+
+  return [...summary.values()].sort((a, b) => b.minutes - a.minutes);
 }
